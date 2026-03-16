@@ -25,6 +25,30 @@ export default function Home() {
     lineGradient.addColorStop(0, "rgba(99, 82, 242, 0.3)");
     lineGradient.addColorStop(1, "rgba(99, 82, 242, 0)");
 
+    const activeDayMarker = {
+      id: "activeDayMarker",
+      afterDraw(chart: Chart<"line">) {
+        const xScale = chart.scales.x;
+        const ctx = chart.ctx;
+        const firstTickX = xScale.getPixelForTick(0);
+        const y = chart.chartArea.bottom + 18;
+        ctx.save();
+        ctx.shadowColor = "rgba(91, 76, 255, 0.35)";
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = "#5b4cff";
+        ctx.beginPath();
+        ctx.arc(firstTickX, y, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "600 11px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("21", firstTickX, y + 0.5);
+        ctx.restore();
+      },
+    };
+
     const lineChart = new Chart(lineCtx, {
       type: "line",
       data: {
@@ -51,7 +75,7 @@ export default function Home() {
           tooltip: { enabled: false },
         },
         layout: {
-          padding: { bottom: 18 },
+          padding: { bottom: 32 },
         },
         scales: {
           x: {
@@ -59,8 +83,12 @@ export default function Home() {
             ticks: {
               color: "#a6abc0",
               font: { size: 11 },
-              callback(value, index) {
-                return index === 0 ? "" : String(value);
+              callback: function (value, index) {
+                return index === 0
+                  ? ""
+                  : (this as unknown as { getLabelForValue: (v: number) => string }).getLabelForValue(
+                      value as number
+                    );
               },
             },
             border: { display: false },
@@ -72,6 +100,7 @@ export default function Home() {
           },
         },
       },
+      plugins: [activeDayMarker],
     });
 
     const gaugeChart = new Chart(gaugeCtx, {
@@ -262,31 +291,41 @@ export default function Home() {
 
         <section className="main">
           <div className="topbar">
-            <button className="icon-button">
-              <i data-lucide="arrow-left" />
-            </button>
-            <div className="search">
-              <i data-lucide="search" />
-              <input placeholder="Search" />
+            <div className="topbar-left">
+              <button className="icon-button">
+                <i data-lucide="arrow-left" />
+              </button>
             </div>
-            <button className="icon-button">
-              <i data-lucide="bell" />
-              <span className="notify" />
-            </button>
-            <div className="balance">
-              <div className="balance-label">Your Balance</div>
-              <div className="balance-value">$5,456</div>
+            <div className="topbar-center">
+              <div className="search">
+                <i data-lucide="search" />
+                <input placeholder="Search" />
+              </div>
             </div>
-            <div className="avatar">
-              <span>L</span>
+            <div className="topbar-right">
+              <button className="icon-button">
+                <i data-lucide="bell" />
+                <span className="notify" />
+              </button>
+              <span className="nav-sep" />
+              <div className="balance">
+                <div className="balance-label">Your Balance</div>
+                <div className="balance-value">$5,456</div>
+              </div>
+              <span className="nav-sep" />
+              <div className="profile">
+                <div className="avatar">
+                  <span>L</span>
+                </div>
+                <div className="hello">Hi, Lay</div>
+              </div>
             </div>
-            <div className="hello">Hi, Lay</div>
           </div>
 
           <div className="header-row">
             <div className="page-title">
               <div className="title-icon">
-                <i data-lucide="layout-grid" />
+                <i data-lucide="home" />
               </div>
               <h1>Dashboard</h1>
             </div>
@@ -391,9 +430,6 @@ export default function Home() {
                 </div>
                 <div className="chart-area">
                   <canvas ref={lineRef} />
-                  <div className="chart-highlight" style={{ left: "7%" }}>
-                    21
-                  </div>
                 </div>
               </div>
             </div>

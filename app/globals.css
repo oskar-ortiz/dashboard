@@ -225,10 +225,40 @@ input {
 }
 
 .topbar {
-  display: grid;
-  grid-template-columns: auto minmax(240px, 420px) auto auto auto auto;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
   gap: 16px;
+}
+
+.topbar-left,
+.topbar-center,
+.topbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-center {
+  flex: 1;
+  justify-content: center;
+}
+
+.topbar-right {
+  gap: 16px;
+}
+
+.nav-sep {
+  width: 1px;
+  height: 28px;
+  background: #e6e8f0;
+  display: inline-block;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .icon-button {
@@ -255,6 +285,7 @@ input {
   background: #f3f4f8;
   color: #9aa0b5;
   width: 100%;
+  max-width: 480px;
 }
 
 .search input::placeholder {
@@ -297,7 +328,7 @@ input {
 }
 
 .hello {
-  font-weight: 600;
+  font-weight: 500;
   color: #2c2f45;
 }
 
@@ -443,6 +474,7 @@ input {
   grid-template-columns: 1.4fr 0.9fr;
   gap: 18px;
   align-items: start;
+  margin-top: 6px;
 }
 
 .card {
@@ -551,22 +583,6 @@ input {
 .chart-area canvas {
   width: 100% !important;
   height: 100% !important;
-}
-
-.chart-highlight {
-  position: absolute;
-  bottom: -14px;
-  transform: translateX(-50%);
-  background: #5b4cff;
-  color: #ffffff;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 600;
-  box-shadow: 0 8px 16px rgba(91, 76, 255, 0.3);
 }
 
 .side-stack {
@@ -762,8 +778,16 @@ input {
     width: 100%;
   }
   .topbar {
-    grid-template-columns: auto 1fr auto;
-    grid-auto-rows: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .topbar-center {
+    order: 2;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .topbar-right {
+    order: 3;
   }
   .balance,
   .hello {
@@ -797,21 +821,16 @@ input {
     align-items: flex-start;
   }
   .topbar {
-    grid-template-columns: auto 1fr auto;
+    flex-wrap: wrap;
   }
   .search {
     padding: 8px 12px;
-  }
-  .chart-highlight {
-    width: 24px;
-    height: 24px;
-    font-size: 10px;
   }
 }
 
 @media (max-width: 520px) {
   .topbar {
-    grid-template-columns: auto 1fr;
+    flex-wrap: wrap;
     gap: 10px;
   }
   .icon-button,
